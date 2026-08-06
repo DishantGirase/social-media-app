@@ -24,6 +24,7 @@ body,
 
 body {
   margin: 0;
+  overflow-x: hidden; /* mobile: safety net against horizontal scroll */
   font-family:
     Inter,
     system-ui,
@@ -50,6 +51,11 @@ button,
 input,
 textarea {
   font: inherit;
+}
+
+img {
+  max-width: 100%; /* mobile: prevent images from forcing overflow */
+  display: block;
 }
 
 .app-shell {
@@ -136,17 +142,20 @@ footer {
   align-items: center;
   gap: 14px;
   margin-bottom: 16px;
+  flex-wrap: wrap; /* mobile: let avatar/name/timestamp wrap instead of overflowing */
 }
 
 .post-card h3 {
   margin: 0;
   font-size: 1.05rem;
+  word-break: break-word; /* mobile: long usernames won't push layout wide */
 }
 
 .post-card p {
   margin: 0;
   color: var(--muted);
   line-height: 1.7;
+  word-break: break-word; /* mobile: long unbroken text (links, etc.) won't overflow */
 }
 
 .input-card {
@@ -164,6 +173,7 @@ footer {
   padding: 14px 16px;
   outline: none;
   resize: vertical;
+  font-size: 16px; /* mobile: prevents iOS Safari auto-zoom on focus */
 }
 
 input::placeholder,
@@ -175,6 +185,7 @@ textarea::placeholder {
   border: none;
   border-radius: 14px;
   padding: 14px 18px;
+  min-height: 44px; /* mobile: comfortable touch target */
   color: #fff;
   background: linear-gradient(135deg, #7c3aed, #38bdf8);
   cursor: pointer;
@@ -246,5 +257,50 @@ textarea::placeholder {
   .header-bar {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+/* mobile: dedicated small-phone breakpoint (SE, small Android, etc.) */
+@media (max-width: 480px) {
+  .app-content {
+    width: calc(100% - 20px);
+    padding: 14px 0 28px;
+    gap: 14px;
+  }
+
+  header,
+  footer {
+    width: calc(100% - 20px);
+  }
+
+  .header-bar,
+  .sidebar-panel,
+  .post-card,
+  .section-card {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .header-bar h1 {
+    font-size: 1.15rem;
+  }
+
+  .section-card h2 {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+  }
+
+  .post-card h3 {
+    font-size: 1rem;
+  }
+
+  .primary-button {
+    width: 100%; /* mobile: full-width buttons are easier to tap */
+    padding: 12px 16px;
+  }
+
+  .input-card textarea,
+  .input-card input {
+    padding: 12px 14px;
   }
 }
