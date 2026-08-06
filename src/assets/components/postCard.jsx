@@ -1,19 +1,28 @@
 import { MdOutlineDelete } from "react-icons/md";
+import { useContext } from "react";
+import { PostList } from "../store/post-list-store";
 const PostCard = ({ post }) => {
+  const { deletePost } = useContext(PostList);
   return (
-    <div className="card post-card" style={{ width: "30rem" }}>
+    <div className="card post-card">
       <div className="card-body">
         <h5 className="card-title">
           {post.title}
-          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+          <span
+            style={{ cursor: "pointer", zIndex: 1 }}
+            className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+            onClick={() => deletePost(post.id)}
+          >
             <MdOutlineDelete />
           </span>
         </h5>
         <p className="card-text">{post.body}</p>
         {post.tags.map((tag) => (
-          <span class="badge text-bg-primary post-tags">{tag}</span>
+          <span key={tag} className="badge text-bg-primary post-tags">
+            {tag}
+          </span>
         ))}
-        <div class="alert alert-primary reactionsDiv" role="alert">
+        <div className="alert alert-primary reactionsDiv" role="alert">
           this post has been reacted by {post.reactions} peoples
         </div>
       </div>
